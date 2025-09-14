@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المترجم العربي الإنجليزي - Arabic English Translator</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='translator-style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <i class="fas fa-language"></i>
+                    المترجم العربي الإنجليزي
+                </h1>
+                <p class="subtitle">Arabic English Translator</p>
+            </div>
+        </header>
+
+        <!-- Translation Section -->
+        <section class="translation-section">
+            <div class="translator-container">
+                <div class="translation-box">
+                    <div class="input-section">
+                        <div class="language-indicator">
+                            <span id="sourceLanguage">اكتشاف تلقائي / Auto-detect</span>
+                        </div>
+                        <textarea 
+                            id="sourceText" 
+                            placeholder="اكتب النص هنا للترجمة... Type text here to translate..."
+                            rows="6"
+                        ></textarea>
+                        <div class="input-actions">
+                            <button id="clearBtn" class="btn btn-secondary">
+                                <i class="fas fa-times"></i>
+                                مسح / Clear
+                            </button>
+                            <button id="translateBtn" class="btn btn-primary">
+                                <i class="fas fa-exchange-alt"></i>
+                                ترجم / Translate
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="translation-arrow">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="language-indicator">
+                            <span id="targetLanguage">الترجمة / Translation</span>
+                        </div>
+                        <div id="translationResult" class="translation-result">
+                            <div class="placeholder-text">
+                                <i class="fas fa-language"></i>
+                                <p>الترجمة ستظهر هنا</p>
+                                <p>Translation will appear here</p>
+                            </div>
+                        </div>
+                        <div class="output-actions" id="outputActions" style="display: none;">
+                            <button id="copyBtn" class="btn btn-secondary">
+                                <i class="fas fa-copy"></i>
+                                نسخ / Copy
+                            </button>
+                            <button id="speakBtn" class="btn btn-secondary">
+                                <i class="fas fa-volume-up"></i>
+                                استمع / Listen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button id="randomPhraseBtn" class="btn btn-outline">
+                        <i class="fas fa-random"></i>
+                        عبارة عشوائية / Random Phrase
+                    </button>
+                    <button id="historyBtn" class="btn btn-outline">
+                        <i class="fas fa-history"></i>
+                        السجل / History
+                    </button>
+                    <button id="addTranslationBtn" class="btn btn-outline">
+                        <i class="fas fa-plus"></i>
+                        إضافة ترجمة / Add Translation
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Translation History -->
+        <section class="history-section" id="historySection" style="display: none;">
+            <div class="history-container">
+                <div class="history-header">
+                    <h3>سجل الترجمات / Translation History</h3>
+                    <button id="closeHistoryBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </section>
+
+        <!-- Welcome Message -->
+        <section class="welcome-section" id="welcomeSection">
+            <div class="welcome-content">
+                <div class="welcome-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h2>مرحباً بك في المترجم العربي الإنجليزي</h2>
+                <p>Welcome to the Arabic English Translator</p>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-magic"></i>
+                        <span>اكتشاف تلقائي للغة / Auto Language Detection</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>ترجمة ثنائية الاتجاه / Bidirectional Translation</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-history"></i>
+                        <span>حفظ سجل الترجمات / Translation History</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>إضافة ترجمات جديدة / Add New Translations</span>
+                    </div>
+                </div>
+                <div class="sample-phrases">
+                    <h4>جرب هذه العبارات من جميع اللهجات / Try phrases from all dialects:</h4>
+                    <div class="phrase-buttons">
+                        <!-- Egyptian Dialect -->
+                        <button class="phrase-btn" data-text="إزيك؟">إزيك؟ (مصري)</button>
+                        <button class="phrase-btn" data-text="أنا جعان">أنا جعان (مصري)</button>
+                        <button class="phrase-btn" data-text="ده بكام؟">ده بكام؟ (مصري)</button>
+                        
+                        <!-- Levantine Dialect -->
+                        <button class="phrase-btn" data-text="شو أخبارك؟">شو أخبارك؟ (شامي)</button>
+                        <button class="phrase-btn" data-text="بدي أكل">بدي أكل (شامي)</button>
+                        <button class="phrase-btn" data-text="قديش هالشي؟">قديش هالشي؟ (شامي)</button>
+                        
+                        <!-- Gulf Dialect -->
+                        <button class="phrase-btn" data-text="شلونك؟">شلونك؟ (خليجي)</button>
+                        <button class="phrase-btn" data-text="أبي آكل">أبي آكل (خليجي)</button>
+                        <button class="phrase-btn" data-text="بكم هذا؟">بكم هذا؟ (خليجي)</button>
+                        
+                        <!-- Maghrebi Dialect -->
+                        <button class="phrase-btn" data-text="كيف راك؟">كيف راك؟ (مغاربي)</button>
+                        <button class="phrase-btn" data-text="بغيت ناكل">بغيت ناكل (مغاربي)</button>
+                        <button class="phrase-btn" data-text="بشحال هادا؟">بشحال هادا؟ (مغاربي)</button>
+                        
+                        <!-- English Examples -->
+                        <button class="phrase-btn" data-text="Hello">Hello</button>
+                        <button class="phrase-btn" data-text="I want to eat">I want to eat</button>
+                        <button class="phrase-btn" data-text="How much is this?">How much is this?</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Translation Modal -->
+    <div id="addTranslationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة ترجمة جديدة / Add New Translation</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addTranslationForm" class="modal-body">
+                <div class="form-group">
+                    <label for="arabicText">النص العربي / Arabic Text *</label>
+                    <textarea id="arabicText" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="englishText">النص الإنجليزي / English Text *</label>
+                    <textarea id="englishText" rows="3" required></textarea>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelAdd">إلغاء / Cancel</button>
+                    <button type="submit" class="btn btn-primary">إضافة / Add Translation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>جاري الترجمة... / Translating...</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='translator-script.js') }}"></script>
+</body>
+</html>
